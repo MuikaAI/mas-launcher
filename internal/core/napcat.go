@@ -56,7 +56,7 @@ func (m *Manager) napcatCmd(args []string) error {
 			inst.NapCatDir = dir
 			inst.NapCatQQ = qq
 			m.Config.Instances[name] = inst
-			_ = m.save()
+			return m.save()
 		}
 		return nil
 	case "linux":

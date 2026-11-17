@@ -135,9 +135,19 @@ func newManager() (*Manager, error) {
 	if err := os.MkdirAll(root, 0o700); err != nil {
 		return nil, err
 	}
-	c := Config{SchemaVersion: 1, Repo: defaultRepo, Ref: defaultRef, Instances: map[string]Instance{}}
-	if b, e := os.ReadFile(filepath.Join(root, "launcher.json")); e == nil {
-		_ = json.Unmarshal(b, &c)
+	c := &Config{SchemaVersion: 1, Repo: defaultRepo, Ref: defaultRef, Instances: map[string]Instance{}}
+	path := filepath.Join(root, "launcher.json")
+	b, err := os.ReadFile(path)
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		return nil, fmt.Errorf(i18n.T("%s: could not read configuration: %w"), path, err)
+	}
+	if err == nil {
+		if err := json.Unmarshal(b, &c); err != nil {
+			return nil, fmt.Errorf(i18n.T("%s: invalid JSON: %w"), path, err)
+		}
+		if c == nil {
+			return nil, fmt.Errorf(i18n.T("%s: expected a JSON object"), path)
+		}
 	}
 	if c.Repo == "" {
 		c.Repo = defaultRepo
@@ -148,7 +158,7 @@ func newManager() (*Manager, error) {
 	if c.Instances == nil {
 		c.Instances = map[string]Instance{}
 	}
-	return &Manager{Root: root, Config: c}, nil
+	return &Manager{Root: root, Config: *c}, nil
 }
 func dataRoot() (string, error) {
 	if v := os.Getenv("MUIKA_HOME"); v != "" {
@@ -183,7 +193,26 @@ func (m *Manager) save() error {
 	if e != nil {
 		return e
 	}
-	return os.WriteFile(filepath.Join(m.Root, "launcher.json"), append(b, '\n'), 0o600)
+	path := filepath.Join(m.Root, "launcher.json")
+	temporary, err := os.CreateTemp(m.Root, ".launcher-*.json")
+	if err != nil {
+		return fmt.Errorf(i18n.T("%s: could not save configuration: %w"), path, err)
+	}
+	defer os.Remove(temporary.Name())
+	defer temporary.Close()
+	if _, err := temporary.Write(append(b, '\n')); err != nil {
+		return fmt.Errorf(i18n.T("%s: could not save configuration: %w"), path, err)
+	}
+	if err := temporary.Sync(); err != nil {
+		return fmt.Errorf(i18n.T("%s: could not save configuration: %w"), path, err)
+	}
+	if err := temporary.Close(); err != nil {
+		return fmt.Errorf(i18n.T("%s: could not save configuration: %w"), path, err)
+	}
+	if err := os.Rename(temporary.Name(), path); err != nil {
+		return fmt.Errorf(i18n.T("%s: could not save configuration: %w"), path, err)
+	}
+	return nil
 }
 func instanceName(args []string) (string, []string) {
 	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {

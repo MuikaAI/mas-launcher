@@ -14,6 +14,9 @@ var zhMessages = map[string]string{
 	"instance is not running":                    "实例未在运行",
 	"unknown command %q; run mas-launcher help":  "未知命令 %q；运行 mas-launcher help 获取帮助",
 	"instance %q does not exist; run init first": "实例 %q 不存在；请先运行 init",
+	"%s: could not read configuration: %w":       "%s：无法读取配置：%w",
+	"%s: expected a JSON object":                 "%s：应为 JSON 对象",
+	"%s: could not save configuration: %w":       "%s：无法保存配置：%w",
 	`Muika-After-Story launcher
 
   mas-launcher                                      bootstrap default instance (init/configure/model/start)
