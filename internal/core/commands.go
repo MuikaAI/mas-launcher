@@ -258,7 +258,6 @@ func (m *Manager) startCmd(args []string) error {
 	if e = m.writeState(name, state); e != nil {
 		return e
 	}
-	napcatConfigInfo(repo, i)
 	if !*foreground {
 		fmt.Printf(i18n.T("Instance %s is running in background.\n"), name)
 		return nil
@@ -271,10 +270,6 @@ func (m *Manager) stopCmd(args []string) error {
 	s, e := m.readState(name)
 	if e != nil {
 		return errNotRunning
-	}
-	// Best-effort: also stop NapCat if configured.
-	if i, ok := m.Config.Instances[name]; ok && i.NapCatDir != "" {
-		_ = stopNapCat(i.NapCatDir)
 	}
 	return m.stopState(name, s)
 }

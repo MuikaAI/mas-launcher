@@ -24,7 +24,6 @@ var zhMessages = map[string]string{
   mas-launcher configure [name]                    configure .env and model
   mas-launcher model [name]                        configure models.yml (wizard or CRUD)
   mas-launcher license [name] [--status]           view/sign the license agreement
-  mas-launcher napcat [name] [--show-napcat] [--admin] [--stop] configure QQ access (NapCat)
   mas-launcher start [name] [--foreground]         start Core and Bot
   mas-launcher stop|restart [name]                 manage processes
   mas-launcher status [name] [--json]              inspect state
@@ -38,7 +37,6 @@ var zhMessages = map[string]string{
   mas-launcher configure [name]                    配置 .env 与模型
   mas-launcher model [name]                        配置 models.yml（向导或增删改）
   mas-launcher license [name] [--status]           查看/签署许可协议
-  mas-launcher napcat [name] [--show-napcat] [--admin] [--stop] 配置 QQ 接入（NapCat）
   mas-launcher start [name] [--foreground]         启动 Core 与 Bot
   mas-launcher stop|restart [name]                 管理进程
   mas-launcher status [name] [--json]              查看状态
@@ -177,59 +175,6 @@ var zhMessages = map[string]string{
 	"API host required for a custom provider":                 "自定义服务商必须提供 API 地址",
 	"model name required":                                     "必须提供模型名",
 	"config %q already exists":                                "配置 %q 已存在",
-
-	// napcat.go
-	"NapCat Shell mode is not supported on this platform.":                             "此平台不支持 NapCat Shell 模式。",
-	"Docker deployment: see https://mas.snowy.moe/guide/bot-deployment":                "Docker 部署：参见 https://mas.snowy.moe/guide/bot-deployment",
-	"─ Onebot V11 (reverse WebSocket) ─":                                               "─ Onebot V11（反向 WebSocket）─",
-	"  Listen:   ws://%s:8080/onebot/v11/\n":                                           "  监听：ws://%s:8080/onebot/v11/\n",
-	"  The protocol implementation (e.g. NapCat) connects here as a WebSocket client.": "  协议实现（例如 NapCat）以 WebSocket 客户端身份连接到这里。",
-	"─ Core ─":                       "─ Core ─",
-	"  WebSocket:   ws://%s:%d/ws\n": "  WebSocket：ws://%s:%d/ws\n",
-	"  IPC Secret:  %s\n":            "  IPC 密钥：%s\n",
-	"Download failed: %v\n":          "下载失败：%v\n",
-	"Download manually from https://github.com/NapNeko/NapCatQQ/releases":         "请从 https://github.com/NapNeko/NapCatQQ/releases 手动下载",
-	"Download NapCat.Shell.zip from https://github.com/NapNeko/NapCatQQ/releases": "从 https://github.com/NapNeko/NapCatQQ/releases 下载 NapCat.Shell.zip",
-	"and extract it to: %s\n":                                                          "并解压到：%s\n",
-	"launcher script not found in: %s\n":                                               "在 %s 中未找到启动脚本\n",
-	"Make sure NapCat.Shell is extracted and try again.":                               "请确认 NapCat.Shell 已解压后重试。",
-	"warning: could not auto-configure Onebot: %v\n":                                   "警告：无法自动配置 Onebot：%v\n",
-	"NapCat started in background (PID %d).\n":                                         "NapCat 已在后台启动（PID %d）。\n",
-	"NapCat WebUI: %s\n":                                                               "NapCat WebUI：%s\n",
-	"NapCat WebUI: http://127.0.0.1:6099/webui (token will appear after first launch)": "NapCat WebUI：http://127.0.0.1:6099/webui（首次启动后会出现 token）",
-	"Open the WebUI to scan QR and log in.":                                            "打开 WebUI 扫码登录。",
-	`Run the NapCat installer (requires sudo):
-
-  curl -o napcat.sh https://nclatest.znin.net/NapNeko/NapCat-Installer/main/script/install.sh && sudo bash napcat.sh
-
-Advanced options: --tui  --docker [y/n]  --cli [y/n]  --proxy [0-6]  --force
-Docker deployment: see https://mas.snowy.moe/guide/bot-deployment`: `运行 NapCat 安装脚本（需要 sudo）：
-
-  curl -o napcat.sh https://nclatest.znin.net/NapNeko/NapCat-Installer/main/script/install.sh && sudo bash napcat.sh
-
-高级选项：--tui  --docker [y/n]  --cli [y/n]  --proxy [0-6]  --force
-Docker 部署：参见 https://mas.snowy.moe/guide/bot-deployment`,
-	`NapCat Shell mode is not available on macOS.
-Refer to https://napneko.pages.dev or use Docker:
-  https://mas.snowy.moe/guide/bot-deployment`: `macOS 上不提供 NapCat Shell 模式。
-参见 https://napneko.pages.dev 或使用 Docker：
-  https://mas.snowy.moe/guide/bot-deployment`,
-	"NapCat stopped (PID %d).\n":                                    "NapCat 已停止（PID %d）。\n",
-	"Downloading %s...\n":                                           "正在下载 %s...\n",
-	"Extracting...":                                                 "正在解压...",
-	"NapCat directory":                                              "NapCat 目录",
-	"Download NapCat.Shell.zip to this directory":                   "将 NapCat.Shell.zip 下载到此目录",
-	"QQ number (optional, or leave empty to scan QR in WebUI)":      "QQ 号（可选，留空则到 WebUI 扫码）",
-	"failed to start NapCat: %w":                                    "启动 NapCat 失败：%w",
-	"no napcat directory configured; run mas-launcher napcat first": "尚未配置 napcat 目录；请先运行 mas-launcher napcat",
-	"cannot enumerate NapCat processes: %w":                         "无法枚举 NapCat 进程：%w",
-	"multiple NapCat processes found (%v); stop manually":           "发现多个 NapCat 进程（%v）；请手动停止",
-	"napcat process not found (is it running?)":                     "未找到 napcat 进程（它是否在运行？）",
-	"not a number: %q":                                              "不是数字：%q",
-	"download failed: %s":                                           "下载失败：%s",
-	"GitHub API returned %s":                                        "GitHub API 返回 %s",
-	"failed to parse GitHub release: %w":                            "解析 GitHub Release 失败：%w",
-	"NapCat.Shell.zip not found in latest release":                  "最新 Release 中未找到 NapCat.Shell.zip",
 
 	// repository.go
 	"cannot fetch repository; use a GitHub URL or install Git":    "无法拉取仓库；请使用 GitHub 地址或安装 Git",
